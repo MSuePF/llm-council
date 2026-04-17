@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  LLM Council architecture diagram.
+  This SVG is the editable source. To regenerate assets/diagram.png, run:
+    ./scripts/render-diagram.sh
+  All labels and descriptions are plain text below — edit here and re-render.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 920" width="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .bg          { fill:#252525; }
+      .title       { fill:#faf9f5; font:500 18px "Anthropic Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .subtitle    { fill:#c2c0b6; font:400 12px "Anthropic Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .step        { fill:#c2c0b6; opacity:.5; font:400 12px "Anthropic Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .box         { fill:#444441; stroke:#b4b2a9; stroke-width:.5; }
+      .box-dashed  { fill:#444441; stroke:#b4b2a9; stroke-width:.5; stroke-dasharray:4 4; }
+      .box-label   { fill:#d3d1c7; font:500 14px "Anthropic Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor:middle; }
+      .box-sub     { fill:#b4b2a9; font:400 12px "Anthropic Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor:middle; }
+      .arrow       { stroke:#9c9a92; stroke-width:.5; fill:none; }
+
+      .skeptic      { fill:#791f1f; stroke:#f09595; stroke-width:.5; }
+      .skeptic-t    { fill:#f7c1c1; font:500 14px "Anthropic Sans", sans-serif; text-anchor:middle; }
+      .skeptic-s    { fill:#f09595; font:400 12px "Anthropic Sans", sans-serif; text-anchor:middle; }
+
+      .architect    { fill:#3c3489; stroke:#afa9ec; stroke-width:.5; }
+      .architect-t  { fill:#cecbf6; font:500 14px "Anthropic Sans", sans-serif; text-anchor:middle; }
+      .architect-s  { fill:#afa9ec; font:400 12px "Anthropic Sans", sans-serif; text-anchor:middle; }
+
+      .opportunist  { fill:#633806; stroke:#ef9f27; stroke-width:.5; }
+      .opportunist-t{ fill:#fac775; font:500 14px "Anthropic Sans", sans-serif; text-anchor:middle; }
+      .opportunist-s{ fill:#ef9f27; font:400 12px "Anthropic Sans", sans-serif; text-anchor:middle; }
+
+      .operator     { fill:#27500a; stroke:#97c459; stroke-width:.5; }
+      .operator-t   { fill:#c0dd97; font:500 14px "Anthropic Sans", sans-serif; text-anchor:middle; }
+      .operator-s   { fill:#97c459; font:400 12px "Anthropic Sans", sans-serif; text-anchor:middle; }
+
+      .outsider     { fill:#0c447c; stroke:#85b7eb; stroke-width:.5; }
+      .outsider-t   { fill:#b5d4f4; font:500 14px "Anthropic Sans", sans-serif; text-anchor:middle; }
+      .outsider-s   { fill:#85b7eb; font:400 12px "Anthropic Sans", sans-serif; text-anchor:middle; }
+
+      .chairman     { fill:#085041; stroke:#5dcaa5; stroke-width:.5; }
+      .chairman-t   { fill:#9fe1cb; font:500 14px "Anthropic Sans", sans-serif; text-anchor:middle; }
+      .chairman-s   { fill:#5dcaa5; font:400 12px "Anthropic Sans", sans-serif; text-anchor:middle; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" width="680" height="920"/>
+
+  <!-- Title -->
+  <text class="title"    x="340" y="36" text-anchor="middle">LLM council</text>
+  <text class="subtitle" x="340" y="58" text-anchor="middle">Five blind advisors argue, then a chairman synthesizes the verdict</text>
+
+  <!-- Step 1 -->
+  <text class="step" x="340" y="100" text-anchor="middle">Step 1 — your question</text>
+  <rect class="box" x="180" y="116" width="320" height="50" rx="24"/>
+  <text class="box-label" x="340" y="141" dominant-baseline="central">Your question + context</text>
+
+  <!-- Question → advisors -->
+  <line class="arrow" x1="340" y1="166" x2="340" y2="206" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <text class="step" x="340" y="228" text-anchor="middle">Step 2 — five advisors run in parallel</text>
+
+  <!-- Advisor boxes: width 128, gap 4, outer margin 12. Centers: 76, 208, 340, 472, 604 -->
+  <!-- Skeptic -->
+  <rect class="skeptic" x="12"  y="248" width="128" height="72" rx="8"/>
+  <text class="skeptic-t" x="76"  y="272" dominant-baseline="central">Skeptic</text>
+  <text class="skeptic-s" x="76"  y="296" dominant-baseline="central">finds what will fail</text>
+
+  <!-- Architect -->
+  <rect class="architect" x="144" y="248" width="128" height="72" rx="8"/>
+  <text class="architect-t" x="208" y="272" dominant-baseline="central">Architect</text>
+  <text class="architect-s" x="208" y="296" dominant-baseline="central">reframes the problem</text>
+
+  <!-- Opportunist -->
+  <rect class="opportunist" x="276" y="248" width="128" height="72" rx="8"/>
+  <text class="opportunist-t" x="340" y="272" dominant-baseline="central">Opportunist</text>
+  <text class="opportunist-s" x="340" y="296" dominant-baseline="central">finds hidden upside</text>
+
+  <!-- Operator -->
+  <rect class="operator" x="408" y="248" width="128" height="72" rx="8"/>
+  <text class="operator-t" x="472" y="272" dominant-baseline="central">Operator</text>
+  <text class="operator-s" x="472" y="296" dominant-baseline="central">grounds in execution</text>
+
+  <!-- Outsider -->
+  <rect class="outsider" x="540" y="248" width="128" height="72" rx="8"/>
+  <text class="outsider-t" x="604" y="272" dominant-baseline="central">Outsider</text>
+  <text class="outsider-s" x="604" y="296" dominant-baseline="central">questions conventions</text>
+
+  <!-- Arrows: question box (y=166, x range 180-500) → each advisor (y=248) -->
+  <line class="arrow" x1="220" y1="166" x2="76"  y2="246" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="280" y1="166" x2="208" y2="246" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="340" y1="166" x2="340" y2="246" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="400" y1="166" x2="472" y2="246" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="460" y1="166" x2="604" y2="246" marker-end="url(#arrow)"/>
+
+  <!-- Arrows: each advisor (y=320) → collection box (y=388) -->
+  <line class="arrow" x1="76"  y1="320" x2="160" y2="386" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="208" y1="320" x2="250" y2="386" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="340" y1="320" x2="340" y2="386" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="472" y1="320" x2="430" y2="386" marker-end="url(#arrow)"/>
+  <line class="arrow" x1="604" y1="320" x2="520" y2="386" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <text class="step" x="340" y="370" text-anchor="middle">Step 3 — blind collection</text>
+  <rect class="box" x="80" y="388" width="520" height="80" rx="8"/>
+  <text class="box-label" x="340" y="418" dominant-baseline="central">All 5 responses collected and labeled</text>
+  <text class="box-sub"   x="340" y="442" dominant-baseline="central">No advisor saw any other advisor's response</text>
+
+  <line class="arrow" x1="340" y1="468" x2="340" y2="526" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <text class="step" x="340" y="510" text-anchor="middle">Step 4 — chairman synthesis</text>
+  <rect class="chairman" x="120" y="528" width="440" height="100" rx="8"/>
+  <text class="chairman-t" x="340" y="558" dominant-baseline="central">Chairman reads everything</text>
+  <text class="chairman-s" x="340" y="582" dominant-baseline="central">Convergences, tensions, blind spots</text>
+  <text class="chairman-s" x="340" y="602" dominant-baseline="central">Clear verdict + one concrete next step</text>
+
+  <!-- Why this works -->
+  <text class="step" x="340" y="680" text-anchor="middle">Why this works</text>
+
+  <rect class="box" x="40"  y="700" width="180" height="72" rx="8"/>
+  <text class="box-label" x="130" y="724" dominant-baseline="central">5 different lenses</text>
+  <text class="box-sub"   x="130" y="748" dominant-baseline="central">can't all agree with you</text>
+
+  <rect class="box" x="250" y="700" width="180" height="72" rx="8"/>
+  <text class="box-label" x="340" y="724" dominant-baseline="central">Blind review</text>
+  <text class="box-sub"   x="340" y="748" dominant-baseline="central">no bias between agents</text>
+
+  <rect class="box" x="460" y="700" width="180" height="72" rx="8"/>
+  <text class="box-label" x="550" y="724" dominant-baseline="central">The gap reveals truth</text>
+  <text class="box-sub"   x="550" y="748" dominant-baseline="central">what nobody thought to say</text>
+
+  <!-- Selective council note -->
+  <rect class="box-dashed" x="80" y="810" width="520" height="72" rx="8"/>
+  <text class="box-label" x="340" y="836" dominant-baseline="central">Selective council mode</text>
+  <text class="box-sub"   x="340" y="858" dominant-baseline="central">Not every question needs all 5 — pick 3 based on question type</text>
+</svg>
