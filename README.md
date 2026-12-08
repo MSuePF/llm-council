@@ -51,6 +51,10 @@ cp commands/*.md ~/.claude/commands/
 
 Restart Claude Code (or start a new session). The command `/council` and the seven agents will be available.
 
+### Using it in Claude Code cloud sessions (web, iPhone, iPad)
+
+Cloud sessions don't read your personal `~/.claude/` folder, but they do load the agents and commands stored in the repository's own `.claude/agents/` and `.claude/commands/` folders. This fork keeps a copy of the files there, so `/council` is available in any cloud session started with this repository selected. If you edit a file in `agents/` or `commands/`, update its copy in `.claude/` too.
+
 ## Usage
 
 In any Claude Code session:
